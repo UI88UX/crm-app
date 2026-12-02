@@ -152,7 +152,7 @@ export const AudiogramChart: React.FC<AudiogramChartProps> = ({
   return (
     <div className="flex flex-col items-center">
       <h3 className={`mb-2.5 text-lg font-semibold ${isRight ? 'text-red-500' : 'text-blue-500'}`}>
-        {isRight ? 'Right Ear' : 'Left Ear'}
+        {isRight ? 'گوش راست' : 'گوش چپ'}
       </h3>
       <div className="relative w-full max-w-[480px] aspect-[48/46] rounded-xl bg-white shadow-sm border border-gray-100">
         <svg

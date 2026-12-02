@@ -343,17 +343,7 @@ export default function AudiogramDetailPage({
                     </div>
                 </CardHeader>
                 <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div className="flex flex-col items-center w-full">
-                        <div className="w-full max-w-[450px]"> {/* ← عرض حداکثر را افزایش دهید */}
-                            <AudiogramChart
-                                isRight={true}
-                                data={rightData}
-                                onPointChange={(f, t, d) => handlePointChange(true, f, t, d)}
-                                activeInputType={activeInputType}
-                            />
-                        </div>
-                        <AudiogramLiveTable data={rightData} isRight={true} />
-                    </div>
+
                     <div className="flex flex-col items-center w-full">
                         <div className="w-full max-w-[450px]">
                             <AudiogramChart
@@ -364,6 +354,18 @@ export default function AudiogramDetailPage({
                             />
                         </div>
                         <AudiogramLiveTable data={leftData} isRight={false} />
+                    </div>
+
+                    <div className="flex flex-col items-center w-full">
+                        <div className="w-full max-w-[450px]"> {/* ← عرض حداکثر را افزایش دهید */}
+                            <AudiogramChart
+                                isRight={true}
+                                data={rightData}
+                                onPointChange={(f, t, d) => handlePointChange(true, f, t, d)}
+                                activeInputType={activeInputType}
+                            />
+                        </div>
+                        <AudiogramLiveTable data={rightData} isRight={true} />
                     </div>
                 </CardContent>
             </Card>

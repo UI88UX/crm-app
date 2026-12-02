@@ -20,8 +20,8 @@ export function AudiogramLiveTable({ data, isRight }: AudiogramLiveTableProps) {
         <thead>
           <tr className={cn("text-slate-600", bgClass)}>
             <th className="border-b border-r p-1 font-semibold w-12">Hz</th>
-            <th className={cn("border-b border-r p-1 font-semibold", colorClass)}>Air</th>
-            <th className={cn("border-b p-1 font-semibold", colorClass)}>Bone</th>
+            <th className={cn("border-b border-r p-1 font-semibold", colorClass)}>هوایی</th>
+            <th className={cn("border-b p-1 font-semibold", colorClass)}>استخوانی</th>
           </tr>
         </thead>
         <tbody>

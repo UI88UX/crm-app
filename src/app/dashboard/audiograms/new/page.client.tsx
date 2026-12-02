@@ -371,7 +371,7 @@ export default function NewAudiogramPageClient() {
             {/* 3. نمودارها */}
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between flex-wrap gap-3">
-                    <CardTitle>ادیوگرام (Pure Tone)</CardTitle>
+                    <CardTitle>نمودار شنوایی(صدای خالص)</CardTitle>
                     <div className="flex items-center gap-3 flex-wrap">
                         <div className="flex rounded-md border p-0.5 bg-slate-50">
                             <Button
@@ -379,14 +379,14 @@ export default function NewAudiogramPageClient() {
                                 variant={activeInputType === 'air' ? 'default' : 'ghost'}
                                 onClick={() => setActiveInputType('air')}
                             >
-                                Air
+                                هوایی
                             </Button>
                             <Button
                                 size="sm"
                                 variant={activeInputType === 'bone' ? 'default' : 'ghost'}
                                 onClick={() => setActiveInputType('bone')}
                             >
-                                Bone
+                                استخوانی
                             </Button>
                         </div>
                         <div className="flex items-center space-x-2 space-x-reverse">
@@ -395,23 +395,12 @@ export default function NewAudiogramPageClient() {
                                 checked={activeMasked}
                                 onCheckedChange={(c) => setActiveMasked(!!c)}
                             />
-                            <Label htmlFor="masked">Masked</Label>
+                            <Label htmlFor="masked">ماسک شده</Label>
                         </div>
                     </div>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    {/* ستون گوش راست */}
-                    <div className="flex flex-col items-center w-full">
-                        <div className="w-full max-w-[450px]">
-                            <AudiogramChart
-                                isRight={true}
-                                data={rightData}
-                                onPointChange={(f, t, d) => handlePointChange(true, f, t, d)}
-                                activeInputType={activeInputType}
-                            />
-                        </div>
-                        <AudiogramLiveTable data={rightData} isRight={true} />
-                    </div>
+                <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-8" dir='rtl'>
+
 
                     {/* ستون گوش چپ */}
                     <div className="flex flex-col items-center w-full">
@@ -425,6 +414,22 @@ export default function NewAudiogramPageClient() {
                         </div>
                         <AudiogramLiveTable data={leftData} isRight={false} />
                     </div>
+
+
+                                        {/* ستون گوش راست */}
+                                        <div className="flex flex-col items-center w-full">
+                        <div className="w-full max-w-[450px]">
+                            <AudiogramChart
+                                isRight={true}
+                                data={rightData}
+                                onPointChange={(f, t, d) => handlePointChange(true, f, t, d)}
+                                activeInputType={activeInputType}
+                            />
+                        </div>
+                        <AudiogramLiveTable data={rightData} isRight={true} />
+                    </div>
+
+                    
                 </CardContent>
             </Card>
 
