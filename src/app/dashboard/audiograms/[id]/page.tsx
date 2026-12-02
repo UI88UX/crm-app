@@ -330,15 +330,15 @@ export default function AudiogramDetailPage({
             {/* نمودارها */}
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between flex-wrap gap-3">
-                    <CardTitle>ادیوگرام (Pure Tone)</CardTitle>
+                    <CardTitle>نمودار شنوایی (صدای خالص)</CardTitle>
                     <div className="flex items-center gap-3 flex-wrap">
                         <div className="flex rounded-md border p-0.5 bg-slate-50">
-                            <Button size="sm" variant={activeInputType === 'air' ? 'default' : 'ghost'} onClick={() => setActiveInputType('air')}>Air</Button>
-                            <Button size="sm" variant={activeInputType === 'bone' ? 'default' : 'ghost'} onClick={() => setActiveInputType('bone')}>Bone</Button>
+                            <Button size="sm" variant={activeInputType === 'air' ? 'default' : 'ghost'} onClick={() => setActiveInputType('air')}>هوایی</Button>
+                            <Button size="sm" variant={activeInputType === 'bone' ? 'default' : 'ghost'} onClick={() => setActiveInputType('bone')}>استخوانی</Button>
                         </div>
                         <div className="flex items-center space-x-2 space-x-reverse">
                             <Checkbox id="masked" checked={activeMasked} onCheckedChange={(c) => setActiveMasked(!!c)} />
-                            <Label htmlFor="masked">Masked</Label>
+                            <Label htmlFor="masked">ماسک شده</Label>
                         </div>
                     </div>
                 </CardHeader>
